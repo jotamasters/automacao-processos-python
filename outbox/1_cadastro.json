@@ -1,0 +1,14 @@
+{
+  "id_evento": "1",
+  "tipo": "criar_conta",
+  "status": "sucesso",
+  "mensagem": "Processado com sucesso",
+  "resultado": {
+    "id_conta": "000000001",
+    "protocolo": "20260317212331",
+    "nome": "Maria da Silva",
+    "cpf": "34135740197",
+    "cep": "74000-000",
+    "status": "criada"
+  }
+}
