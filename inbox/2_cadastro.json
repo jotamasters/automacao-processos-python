@@ -1,0 +1,9 @@
+{
+"id": "2",
+"tipo": "criar_conta",
+"payload": {
+"nome": "João Alves",
+"cpf": "00764654110",
+"cep": "74000-000"
+}
+}

@@ -1,0 +1,62 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.0.2, pluggy-1.6.0
+rootdir: C:\automation
+collected 6 items
+
+tests\test_processor.py .                                                [ 16%]
+tests\test_processor2.py F                                               [ 33%]
+tests\test_validators.py ....                                            [100%]
+
+================================== FAILURES ===================================
+_____________________________ test_create_account _____________________________
+
+    def test_create_account():
+    
+        event = {
+            "id": "1",
+            "tipo": "criar_conta",
+            "payload": {
+                "nome": "Emily",
+                "cpf": "12345678900"
+            }
+        }
+    
+>       result = process_event(event)
+                 ^^^^^^^^^^^^^^^^^^^^
+
+tests\test_processor2.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\processor.py:22: in process_event
+    validate_create_account(payload)
+src\validators.py:12: in validate_create_account
+    validate_cpf(payload["cpf"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cpf = '12345678900'
+
+    def validate_cpf(cpf):
+    
+        cpf = re.sub(r'\D', '', cpf)
+    
+        if len(cpf) != 11:
+            raise ValueError("CPF inválido")
+    
+        if cpf == cpf[0] * 11:
+            raise ValueError("CPF inválido")
+    
+        # primeiro dígito verificador
+        soma = sum(int(cpf[i]) * (10 - i) for i in range(9))
+        dig1 = (soma * 10 % 11) % 10
+    
+        # segundo dígito verificador
+        soma = sum(int(cpf[i]) * (11 - i) for i in range(10))
+        dig2 = (soma * 10 % 11) % 10
+    
+        if dig1 != int(cpf[9]) or dig2 != int(cpf[10]):
+>           raise ValueError("CPF inválido")
+E           ValueError: CPF inválido
+
+src\validators.py:42: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_processor2.py::test_create_account - ValueError: CPF inválido
+========================= 1 failed, 5 passed in 0.16s =========================

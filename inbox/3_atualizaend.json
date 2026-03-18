@@ -1,0 +1,8 @@
+{
+"id": "3",
+"tipo": "atualizar_endereco",
+"payload": {
+"conta_id": "000000001",
+"cep": "74692-156"
+}
+}
